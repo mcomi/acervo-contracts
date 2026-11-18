@@ -1,0 +1,14 @@
+type: object
+description: Bounded selector results in code_key, ID order, with forward continuation. Locations
+  include all ancestors and niches, so readers can filter a subtree without administration access.
+required:
+  - items
+  - page
+properties:
+  items:
+    type: array
+    maxItems: 20
+    items:
+      $ref: ./SearchFilterOption.yaml
+  page:
+    $ref: ./SearchCursorPage.yaml

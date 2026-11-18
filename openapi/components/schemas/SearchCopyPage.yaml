@@ -1,0 +1,16 @@
+type: object
+description: Eligible copies of one active work under the identical structured filters, before q.
+  Ordering prioritizes copies matching q, then registeredAt descending and UUID descending. Up to
+  limit copies (20), three placements each; every remaining copy has a continuation. Serialized body
+  at most 1 MiB.
+required:
+  - items
+  - page
+properties:
+  items:
+    type: array
+    maxItems: 20
+    items:
+      $ref: ./SearchCopy.yaml
+  page:
+    $ref: ./SearchCursorPage.yaml

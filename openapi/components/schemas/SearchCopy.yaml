@@ -1,0 +1,34 @@
+type: object
+description: Copy context for an active work. When placementAccess is visible, placementCount,
+  placements and placementsPage are required by the protocol. Up to three placement previews, with
+  continuation through listSearchCopyPlacements. Restricted access omits all three, never
+  substitutes zero. Registered time and ID distinguish otherwise identical copies.
+required:
+  - copy
+  - matchedFields
+  - placementAccess
+properties:
+  copy:
+    $ref: ./CopySummary.yaml
+  matchedFields:
+    type: array
+    maxItems: 8
+    items:
+      $ref: ./SearchMatchField.yaml
+    description: Unique authorized matching field names. Empty for filter-only browsing or context
+      copies that do not themselves match q.
+    uniqueItems: true
+  placementAccess:
+    $ref: ./SearchPlacementAccess.yaml
+  placementCount:
+    type: integer
+    format: int64
+    minimum: 0
+    maximum: 9007199254740991
+  placements:
+    type: array
+    maxItems: 3
+    items:
+      $ref: ./SearchPlacement.yaml
+  placementsPage:
+    $ref: ./SearchCursorPage.yaml

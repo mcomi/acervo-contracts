@@ -1,0 +1,46 @@
+type: object
+description: Unidentified container with no active identification link. Requires full physical
+  search access. Never group it under an invented work. Archived-linked identified containers are
+  excluded, not presented as pending. Notes, actor and observation metadata are excluded.
+required:
+  - id
+  - code
+  - containerType
+  - location
+  - responsibleArea
+  - identificationStatus
+  - matchedFields
+properties:
+  id:
+    type: string
+    format: uuid
+    maxLength: 36
+  code:
+    type: string
+    maxLength: 100
+    minLength: 1
+  containerType:
+    $ref: ./ContainerType.yaml
+  location:
+    $ref: ./StorageLocation.yaml
+  responsibleArea:
+    $ref: ./Area.yaml
+  identificationStatus:
+    type: string
+    maxLength: 7
+    enum:
+      - pending
+  labelTranscription:
+    type: string
+    maxLength: 500
+  externalReference:
+    type: string
+    maxLength: 200
+  matchedFields:
+    type: array
+    maxItems: 8
+    items:
+      $ref: ./SearchMatchField.yaml
+    description: Unique authorized matching field names. Empty for filter-only browsing or context
+      copies that do not themselves match q.
+    uniqueItems: true

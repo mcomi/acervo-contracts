@@ -1,0 +1,7 @@
+type: string
+maxLength: 10
+enum:
+  - visible
+  - restricted
+description: visible means placementCount is a measured count, including zero. restricted means
+  counts, placements and their continuation are omitted.

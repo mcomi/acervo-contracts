@@ -1,0 +1,18 @@
+type: object
+description: Distinct eligible copies after structured filters, before q. These are counts for this
+  work only. Omitted entirely without copy access. Each copy is counted once despite multiple
+  placements.
+required:
+  - film
+  - magnetic
+  - optical
+  - digital
+properties:
+  film: &a1
+    type: integer
+    format: int64
+    minimum: 0
+    maximum: 9007199254740991
+  magnetic: *a1
+  optical: *a1
+  digital: *a1

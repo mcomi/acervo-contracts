@@ -1,0 +1,19 @@
+type: object
+description: Permission-scoped results in deterministic relevance order. At most limit items (20),
+  three copy previews per work and three placements per copy. May return fewer previews/items to
+  stay within a 1 MiB serialized UTF-8 body. Every omitted eligible item has a continuation. No
+  exact global result count.
+required:
+  - access
+  - items
+  - page
+properties:
+  access:
+    $ref: ./SearchAccess.yaml
+  items:
+    type: array
+    maxItems: 20
+    items:
+      $ref: ./SearchResult.yaml
+  page:
+    $ref: ./SearchCursorPage.yaml

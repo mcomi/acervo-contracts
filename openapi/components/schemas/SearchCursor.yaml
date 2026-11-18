@@ -1,0 +1,6 @@
+type: string
+maxLength: 4096
+description: Opaque integrity-protected continuation bound to this endpoint, parent, tenant, member,
+  current access grants, query, filters, limit and search algorithm version. Invalid, expired or
+  mismatched tokens return 400 search.cursor-invalid. Never interpret it in a client.
+minLength: 1

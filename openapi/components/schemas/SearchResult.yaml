@@ -1,0 +1,13 @@
+type: object
+description: 'Flat generated model with an exclusive arm invariant: kind=work requires work and
+  omits pendingContainer; kind=pending-container requires pendingContainer and omits work. One work
+  hit per work, one pending-container hit per container.'
+required:
+  - kind
+properties:
+  kind:
+    $ref: ./SearchResultKind.yaml
+  work:
+    $ref: ./SearchWork.yaml
+  pendingContainer:
+    $ref: ./SearchPendingContainer.yaml

@@ -1,0 +1,7 @@
+type: string
+maxLength: 8
+enum:
+  - format
+  - area
+  - location
+description: Read-only selector kind. Includes inactive reference values so existing material remains findable.

@@ -1,0 +1,15 @@
+type: object
+description: Eligible live physical links of one copy of an active work under the same physical
+  filters. Order by container code_key then container ID then link ID. Up to limit links (20), body
+  at most 1 MiB.
+required:
+  - items
+  - page
+properties:
+  items:
+    type: array
+    maxItems: 20
+    items:
+      $ref: ./SearchPlacement.yaml
+  page:
+    $ref: ./SearchCursorPage.yaml

@@ -1,0 +1,123 @@
+get:
+  operationId: listGlobalSearchResults
+  tags:
+    - search
+  summary: Search works, copies and unidentified containers
+  description: 'Requires search.results.read and at least one visible result class. Works require
+    catalog entitlement and catalog.works.read. Copy counts and digital availability additionally
+    require catalog.copies.read. Physical matches, placements and pending containers require
+    catalog, locations and custody entitlements plus catalog.copies.read, locations.containers.read
+    and custody.identifications.read. Disabled branches cannot influence inclusion, relevance,
+    matchedFields, counts, filters or cursors. Reject unauthorized copy or physical filters with
+    403. Never search notes or archived works. Rank by best authorized evidence: exact normalized
+    container code; exact title/original title; title/original prefix; title/original substring;
+    year; other container-code/label/external-reference substring; format/element name or code. Tie
+    by normalized display title/code using C order, then kind (work before pending-container), then
+    UUID. Filter-only browsing uses that tie order. All structured filters AND together on one
+    eligible copy and placement, except onlyDigital which is work-wide. q qualifies work through its
+    own metadata or any eligible copy/placement, then previews retain eligible copy context before
+    q. No copied note text, paths to files or playback capability.'
+  x-permission: search.results.read
+  x-additional-permissions: []
+  parameters:
+    - name: q
+      in: query
+      description:
+        Optional literal phrase (trimmed, whitespace collapsed); case/accent insensitive text,
+        partial decimal year, exact code_key normalization for container codes. A supplied blank
+        phrase is invalid. Omit for filter-only browsing. SQL wildcard and regex characters are
+        literal; no fuzzy typo matching.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 200
+    - name: family
+      in: query
+      description: Restrict eligible copies to this family. Requires copy read access.
+      schema:
+        $ref: ../../components/schemas/CarrierFamily.yaml
+    - name: formatId
+      in: query
+      description: Restrict eligible copies to this same-organization format, including inactive.
+        Same-copy conjunction with family; an incompatible combination returns an empty result.
+        Missing/foreign/wrong-kind format is a field-level 400 request.invalid / not-allowed after
+        permission checks.
+      schema: &a1
+        type: string
+        format: uuid
+        maxLength: 36
+    - name: areaId
+      in: query
+      description:
+        Restrict to this current responsible area, including inactive. Requires physical search
+        access. Same-placement conjunction with location and status.
+      schema: *a1
+    - name: locationId
+      in: query
+      description:
+        Include this node and all descendants, including an inactive node holding historical
+        links. Requires physical search access. Missing/foreign area/location is field-level 400
+        request.invalid / not-allowed after permission checks.
+      schema: *a1
+    - name: identificationStatus
+      in: query
+      description:
+        Requires physical search access. identified admits work hits through live placements;
+        pending admits pending-container hits. Pending containers cannot satisfy family, formatId or
+        onlyDigital=true.
+      schema:
+        $ref: ../../components/schemas/IdentificationStatus.yaml
+    - name: onlyDigital
+      in: query
+      description: 'Work-level predicate: require at least one digital copy, independently of the
+        family/format filters. When true, requires copy read access and excludes pending containers. False is a no-op.'
+      schema:
+        type: boolean
+        default: false
+    - name: cursor
+      in: query
+      description:
+        Continuation from this resource and exact query context. Invalid/expired/changed access
+        returns 400 search.cursor-invalid.
+      schema:
+        $ref: ../../components/schemas/SearchCursor.yaml
+    - name: limit
+      in: query
+      description: Maximum returned items. Nested previews always use limit=3; forward continuations
+        inherit that limit until restarted. Server may reduce item count to respect the byte budget,
+        with a continuation.
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 20
+        default: 10
+  responses:
+    '200':
+      description: Authorized bounded search projection
+      headers:
+        Cache-Control:
+          schema:
+            type: string
+            maxLength: 100
+          description: private, no-store. Do not share or persist search responses in intermediary caches.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/GlobalSearchPage.yaml
+    '400':
+      description: request.invalid for invalid filters; search.cursor-invalid for tampered, expired,
+        foreign, incompatible or unsupported cursor context. Permission checks precede reference
+        lookup. Restart from the first page on a cursor error.
+      content:
+        application/problem+json:
+          schema:
+            $ref: ../../components/schemas/Problem.yaml
+    '401':
+      $ref: ../../components/responses/Unauthorized.yaml
+    '403':
+      $ref: ../../components/responses/Forbidden.yaml
+    '429':
+      $ref: ../../components/responses/TooManyRequests.yaml
+    '500':
+      $ref: ../../components/responses/InternalServerError.yaml

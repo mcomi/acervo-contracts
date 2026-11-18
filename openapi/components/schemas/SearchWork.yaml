@@ -1,0 +1,47 @@
+type: object
+description: One active work. id/title plus optional originalTitle/year remain readable
+  independently of copy/placement grants. With copy access, copyCounts, hasDigitalCopy, copies and
+  copiesPage are required by the protocol. Without it all four are omitted. hasDigitalCopy concerns
+  any digital copy of this active work, irrespective of the family filter, and does not imply an
+  available file or proxy. Up to three copy previews, with continuation through
+  listSearchWorkCopies.
+required:
+  - id
+  - title
+  - matchedFields
+properties:
+  id:
+    type: string
+    format: uuid
+    maxLength: 36
+  title:
+    type: string
+    maxLength: 500
+    minLength: 1
+  originalTitle:
+    type: string
+    maxLength: 500
+  productionYear:
+    type: integer
+    format: int32
+    minimum: 1870
+    maximum: 2100
+  matchedFields:
+    type: array
+    maxItems: 8
+    items:
+      $ref: ./SearchMatchField.yaml
+    description: Unique authorized matching field names. Empty for filter-only browsing or context
+      copies that do not themselves match q.
+    uniqueItems: true
+  copyCounts:
+    $ref: ./SearchFamilyCounts.yaml
+  hasDigitalCopy:
+    type: boolean
+  copies:
+    type: array
+    maxItems: 3
+    items:
+      $ref: ./SearchCopy.yaml
+  copiesPage:
+    $ref: ./SearchCursorPage.yaml

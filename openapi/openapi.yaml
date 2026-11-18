@@ -34,6 +34,10 @@ tags:
     description: Physical containers, configured types and storage positions.
   - name: custody
     description: Baseline custody observations and subsequent custody history.
+  - name: search
+    description:
+      Permission-scoped read composition over existing catalog, locations and custody data.
+      API module ownership is subject to backend review.
 paths:
   /me:
     $ref: paths/platform/me.yaml
@@ -99,6 +103,14 @@ paths:
     $ref: paths/custody/container-identification-changes.yaml
   /custody/containers/{containerId}/identification/changes/{changeId}:
     $ref: paths/custody/container-identification-change.yaml
+  /search/results:
+    $ref: paths/search/results.yaml
+  /search/works/{workId}/copies:
+    $ref: paths/search/work-copies.yaml
+  /search/copies/{copyId}/placements:
+    $ref: paths/search/copy-placements.yaml
+  /search/filter-options:
+    $ref: paths/search/filter-options.yaml
 components:
   securitySchemes:
     bearerAuth:

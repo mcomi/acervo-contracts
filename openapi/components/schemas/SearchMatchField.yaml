@@ -1,0 +1,13 @@
+type: string
+maxLength: 18
+enum:
+  - title
+  - original-title
+  - year
+  - container-code
+  - label
+  - external-reference
+  - format
+  - element-type
+description: An authorized source of a literal match. Never emit a restricted field or rank by it.
+  No excerpts or HTML.

@@ -1,0 +1,20 @@
+type: object
+description: Effective visibility derived from the session. Flags describe grants, never hidden record existence. At least works or pendingContainers must be true.
+required:
+  - works
+  - copies
+  - placements
+  - pendingContainers
+properties:
+  works:
+    type: boolean
+    description: catalog entitlement and catalog.works.read.
+  copies:
+    type: boolean
+    description: works capability plus catalog.copies.read; otherwise work copy/count/digital fields are omitted.
+  placements:
+    type: boolean
+    description: works capability plus the complete physical gate (catalog/locations/custody entitlements and catalog.copies.read, locations.containers.read, custody.identifications.read).
+  pendingContainers:
+    type: boolean
+    description: Complete physical gate; independent of catalog.works.read. Enables only standalone pending-container results when works is false.

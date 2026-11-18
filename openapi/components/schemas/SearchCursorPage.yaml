@@ -1,0 +1,11 @@
+type: object
+description: Forward continuation without exact global totals. hasMore is true iff nextCursor is
+  present. Each nonterminal page makes progress. Current committed reads; not a cross-request
+  snapshot.
+required:
+  - hasMore
+properties:
+  hasMore:
+    type: boolean
+  nextCursor:
+    $ref: ./SearchCursor.yaml

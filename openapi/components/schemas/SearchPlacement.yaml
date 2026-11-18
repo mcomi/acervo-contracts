@@ -1,0 +1,30 @@
+type: object
+description: One live copy/container link. Shared containers appear once per linked copy. Current
+  type, niche path, area and optional part; never a file location or playback claim.
+required:
+  - linkId
+  - containerId
+  - containerCode
+  - containerType
+  - location
+  - responsibleArea
+properties:
+  linkId: &a1
+    type: string
+    format: uuid
+    maxLength: 36
+  containerId: *a1
+  containerCode:
+    type: string
+    maxLength: 100
+    minLength: 1
+  containerType:
+    $ref: ./ContainerType.yaml
+  location:
+    $ref: ./StorageLocation.yaml
+  responsibleArea:
+    $ref: ./Area.yaml
+  partLabel:
+    type: string
+    maxLength: 200
+    minLength: 1

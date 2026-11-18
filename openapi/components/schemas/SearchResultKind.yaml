@@ -1,0 +1,6 @@
+type: string
+maxLength: 17
+enum:
+  - work
+  - pending-container
+description: Exactly one result arm is populated according to this kind.

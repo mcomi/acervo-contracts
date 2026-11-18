@@ -174,3 +174,26 @@ describe('Copies and identification Spring generation', () => {
         assert.match(change, /UUID linkId/);
     });
 });
+
+describe('Global search Spring generation', () => {
+    it('should generate the read-only search facade and bounded expansion models', async () => {
+        const search = await readFile(new URL('SearchApi.java', sources), 'utf8');
+        for (const operation of [
+            'listGlobalSearchResults',
+            'listSearchWorkCopies',
+            'listSearchCopyPlacements',
+            'listSearchFilterOptions',
+        ])
+            assert.ok(search.includes(operation + '('), operation);
+        assert.match(search, /ResponseEntity<GlobalSearchPage>/);
+        assert.match(search, /String cursor/);
+        assert.match(search, /Integer limit/);
+        const result = await readFile(new URL('model/SearchResult.java', sources), 'utf8');
+        assert.match(result, /SearchResultKind kind/);
+        assert.match(result, /SearchWork work/);
+        assert.match(result, /SearchPendingContainer pendingContainer/);
+        const copy = await readFile(new URL('model/SearchCopy.java', sources), 'utf8');
+        assert.match(copy, /SearchPlacementAccess placementAccess/);
+        assert.match(copy, /SearchCursorPage placementsPage/);
+    });
+});

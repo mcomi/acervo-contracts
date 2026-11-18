@@ -88,3 +88,11 @@ Computed advisory previews are query results, not versioned editable resources. 
 reserve or consume a value, and must explain that concurrent activity may change the eventual
 result. Version the persisted configuration with ETag/If-Match separately; do not use a preview
 as a reservation token or make normal allocations change its configuration version.
+
+Global search (ACV-32) explicitly uses forward cursors, including its expansion and filter
+selectors. Existing numbered lists keep their established shape. Search returns a bounded preview
+per work and continuation links through separate reads, allowing a large archive to be explored
+without an unbounded join or exact global count. The cursor binds the endpoint, scope, query,
+filters, limit and access grants. Invalid or expired continuations use 400 search.cursor-invalid.
+Responses include a private no-store cache policy. See the global-search coordination agreement
+for the query, relevance, filter and projection semantics.
